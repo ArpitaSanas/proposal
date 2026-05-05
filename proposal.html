@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Sujay ❤️</title>
+
+<!-- Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: black;
+    color: white;
+    text-align: center;
+  }
+
+  /* 🎬 Intro */
+  #intro {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: black;
+    z-index: 10;
+  }
+  #intro button {
+    padding: 12px 26px;
+    border-radius: 25px;
+    border: none;
+    background: #ff4d6d;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  /* 💌 Typing */
+  #typingText {
+    font-size: 1.4em;
+    padding: 20px;
+    min-height: 120px;
+  }
+
+  /* 📱 Main (medium size) */
+  #main {
+    display: none;
+    max-width: 700px;
+    width: 90%;
+    margin: auto;
+    padding: 20px;
+  }
+  .card {
+    background: #111;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+  h2 { font-size: 1.8em; }
+  p { font-size: 1.2em; }
+
+  /* Buttons */
+  button {
+    padding: 12px 25px;
+    margin: 10px;
+    border-radius: 25px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+  }
+  #yesBtn { background: #28a745; color: white; }
+  #noBtn  { background: white; color: #ff4d6d; }
+
+  /* 💖 Clean message (no white box) */
+  #messageBox {
+    margin-top: 15px;
+    font-size: 1.3em;
+    color: #ffd1dc;
+    min-height: 40px;
+  }
+
+  /* 💥 Big popup */
+  #popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  #popupText {
+    font-size: 2em;
+    text-align: center;
+    animation: zoomIn 0.6s ease;
+    padding: 20px;
+  }
+  @keyframes zoomIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  /* 🎥 Fullscreen video */
+  #videoSection {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: black;
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+  }
+  #videoSection video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  #closeBtn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    padding: 10px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+  }
+
+  /* ❤️ Floating hearts */
+  .heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: float 5s linear infinite;
+  }
+  @keyframes float {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-800px); }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- 🎬 Intro -->
+<div id="intro">
+  <h1>❤️ A Special Surprise ❤️</h1>
+  <button onclick="startExperience()">Tap to Begin 💖</button>
+</div>
+
+<!-- 💌 Typing -->
+<div id="typingText"></div>
+
+<!-- 📱 Main -->
+<div id="main">
+  <div class="card">
+    <h2>Dear Sujay ❤️</h2>
+
+    <p>
+      Tu majhya life madhye aala ani sagla change jhala 💖<br>
+      Tujhyashivay kahi hi complete vatat nahi 🥺
+    </p>
+
+    <div id="messageBox"></div>
+
+    <h3>Will You Marry Me? 💍</h3>
+
+    <button id="yesBtn" onclick="yesClicked()">Yes 💍</button>
+    <button id="noBtn" onclick="noClicked()" onmouseover="moveButton()">No 😄</button>
+  </div>
+</div>
+
+<!-- 💥 Popup -->
+<div id="popup">
+  <div id="popupText">
+    You’re stuck with me forever 🤞<br>
+    I’ve already locked it down 🫶🏻
+  </div>
+</div>
+
+<!-- 🎥 Fullscreen Video -->
+<div id="videoSection">
+  <button id="closeBtn" onclick="closeVideo()">❌</button>
+  <video id="mainVideo" controls>
+    <source src="video1.mp4" type="video/mp4" />
+  </video>
+</div>
+
+<!-- 🎵 Music -->
+<audio id="bgMusic">
+  <source src="romantic.mp3" type="audio/mp3" />
+</audio>
+
+<script>
+  // 🎬 Start
+  function startExperience() {
+    document.getElementById("intro").style.display = "none";
+    typeWriter();
+  }
+
+  // 💌 Typing effect
+  const text = "From the moment you came into my life... everything changed 💖\nYou are my happiness, my forever ✨";
+  let i = 0;
+
+  function typeWriter() {
+    if (i < text.length) {
+      document.getElementById("typingText").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeWriter, 35);
+    } else {
+      setTimeout(() => {
+        document.getElementById("typingText").style.display = "none";
+        document.getElementById("main").style.display = "block";
+      }, 1200);
+    }
+  }
+
+  // ❌ NO logic
+  let noCount = 0;
+  let yesSize = 16;
+
+  const messages = [
+    "🥺 Are you sure?",
+    "😢 Think again!"
+  ];
+
+  function noClicked() {
+    const msgBox = document.getElementById("messageBox");
+
+    // Show popup on 3rd click
+    if (noCount === 2) {
+      document.getElementById("popup").style.display = "flex";
+      setTimeout(() => {
+        document.getElementById("popup").style.display = "none";
+      }, 2500);
+    }
+
+    if (noCount < 3) {
+      msgBox.innerHTML = messages[noCount] || "";
+      noCount++;
+    } else {
+      msgBox.innerHTML = "😄 Try catching me!";
+    }
+
+    // Grow YES
+    yesSize += 5;
+    const yesBtn = document.getElementById("yesBtn");
+    yesBtn.style.fontSize = yesSize + "px";
+    yesBtn.style.padding = (12 + noCount * 3) + "px " + (25 + noCount * 5) + "px";
+  }
+
+  // Move NO after 3 tries
+  function moveButton() {
+    if (noCount >= 3) {
+      const btn = document.getElementById("noBtn");
+      btn.style.position = "absolute";
+      btn.style.top = Math.random() * (window.innerHeight - 60) + "px";
+      btn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+    }
+  }
+
+  // 💍 YES
+  function yesClicked() {
+    document.getElementById("main").style.display = "none";
+    document.getElementById("videoSection").style.display = "flex";
+
+    const v = document.getElementById("mainVideo");
+    v.play();
+
+    // Play music
+    document.getElementById("bgMusic").play();
+
+    // 🎆 Continuous fireworks
+    setInterval(() => {
+      confetti({
+        particleCount: 60,
+        spread: 100,
+        origin: { y: Math.random() }
+      });
+    }, 400);
+  }
+
+  // Close video
+  function closeVideo() {
+    document.getElementById("videoSection").style.display = "none";
+    document.getElementById("main").style.display = "block";
+  }
+
+  // ❤️ Floating hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }, 300);
+</script>
+
+</body>
+</html>
